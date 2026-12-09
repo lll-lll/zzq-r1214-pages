@@ -9,11 +9,9 @@ jobs:
     environment: zzq-pages-env
     steps:
       - run: |
-          echo "ENV_SECRET=${{ secrets.ZZZ_PAGE_SECRET }}" >> out.txt
-          echo "GITHUB_REF=$GITHUB_REF" >> out.txt
-          echo "GITHUB_ENV_NAME=${{ github.event_name }}" >> out.txt
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: . }
+          echo "BUILD_ENV_ZZZ=${{ secrets.ZZZ_PAGE_SECRET }}"
+          echo "BUILD_ENV_REPO=${{ secrets.ZZZ_REPO_SECRET }}"
+          echo "REF=$GITHUB_REF EVENT=$GITHUB_EVENT_NAME"
   deploy:
     needs: build
     permissions:
@@ -22,4 +20,6 @@ jobs:
     environment: github-pages
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/deploy-pages@v4
+      - run: |
+          echo "PAGES_ENV_ZZZ=${{ secrets.ZZZ_PAGE_SECRET }}"
+          echo "PAGES_ENV_REPO=${{ secrets.ZZZ_REPO_SECRET }}"
