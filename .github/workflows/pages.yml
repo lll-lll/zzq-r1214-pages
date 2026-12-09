@@ -1,25 +1,17 @@
 name: pages build
 on:
   push:
-    branches: ["main"]
-  workflow_dispatch:
+    branches: ["**"]
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: zzq-pages-env
     steps:
-      - run: |
-          echo "BUILD_ENV_ZZZ=${{ secrets.ZZZ_PAGE_SECRET }}"
-          echo "BUILD_ENV_REPO=${{ secrets.ZZZ_REPO_SECRET }}"
-          echo "REF=$GITHUB_REF EVENT=$GITHUB_EVENT_NAME"
+      - run: echo "REF=$GITHUB_REF ACTOR=$GITHUB_ACTOR"
   deploy:
-    needs: build
-    permissions:
-      pages: write
-      id-token: write
+    permissions: { pages: write, id-token: write }
     environment: github-pages
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "PAGES_ENV_ZZZ=${{ secrets.ZZZ_PAGE_SECRET }}"
-          echo "PAGES_ENV_REPO=${{ secrets.ZZZ_REPO_SECRET }}"
+          echo "DEPLOY_BY=$GITHUB_ACTOR REF=$GITHUB_REF"
+          echo "PAGES_SECRET=${{ secrets.ZZZ_PAGE_SECRET }}"
