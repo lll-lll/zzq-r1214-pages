@@ -1,0 +1,25 @@
+name: pages build
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: zzq-pages-env
+    steps:
+      - run: |
+          echo "ENV_SECRET=${{ secrets.ZZZ_PAGE_SECRET }}" >> out.txt
+          echo "GITHUB_REF=$GITHUB_REF" >> out.txt
+          echo "GITHUB_ENV_NAME=${{ github.event_name }}" >> out.txt
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: . }
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/deploy-pages@v4
